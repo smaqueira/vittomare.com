@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vitto Mare — Sitio web premium
 
-## Getting Started
+E-commerce editorial de pescados y mariscos premium. Next.js 16 (App Router) + React 19 + Tailwind CSS 4 + Framer Motion. Stack 100 % free tier, listo para deploy en Vercel.
 
-First, run the development server:
+## Correr en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Antes de publicar (checklist)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **WhatsApp**: en `lib/site.ts` reemplazar `whatsapp: "5491100000000"` por el número real de WhatsApp Business (formato internacional, sin `+`).
+2. **Dominio**: actualizar `url` en `lib/site.ts` con el dominio definitivo (afecta SEO, sitemap y Open Graph).
+3. **Precios y productos**: editar `lib/products.ts` (precios en ARS, stock, badges). Cada producto es un objeto autocontenido.
+4. **Recetas**: editar `lib/recipes.ts`.
+5. **Zonas de envío**: editar `ZONES` en `app/envios/page.tsx` con la cobertura real.
+6. **Fotografía**: las imágenes actuales son de Unsplash (licencia libre, hotlink permitido). Para la versión final, reemplazar por fotografía propia de producto — basta con cambiar la URL `image` de cada producto/receta, o subirlas a `/public` o Cloudinary.
+7. **Analytics**: agregar GA4 / Pixel Meta con `@next/third-parties` cuando haya cuentas creadas.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Arquitectura
 
-## Learn More
+- `lib/site.ts` — configuración central (marca, WhatsApp, helper de precios, fotos editoriales).
+- `lib/products.ts` — catálogo completo: precio, origen, tipo de pesca, cocción, conservación, maridaje, nutrición y recetas relacionadas.
+- `lib/recipes.ts` — recetario con paso a paso, tiempos y dificultad.
+- `components/` — carrito (Context + localStorage), header sticky, drawer, cards, animaciones de reveal.
+- El checkout envía el pedido armado por **WhatsApp** (sin backend, sin costo). MercadoPago se integra en una fase 2 si hace falta pago online directo.
 
-To learn more about Next.js, take a look at the following resources:
+## SEO incluido
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Metadata + Open Graph + Twitter Cards por página, JSON-LD (OnlineStore, Product, Recipe), `sitemap.xml` y `robots.txt` generados, URLs limpias, `next/image` con AVIF/WebP.
