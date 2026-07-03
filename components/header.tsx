@@ -51,10 +51,10 @@ export function Header() {
             className="h-10 w-10 transition-transform duration-500 group-hover:rotate-[8deg] md:h-11 md:w-11"
           />
           <span className="flex flex-col leading-none">
-            <span className="display text-lg tracking-[0.14em] md:text-xl">
+            <span className="display text-base tracking-[0.12em] sm:text-lg sm:tracking-[0.14em] md:text-xl">
               VITTO <span className="text-aqua transition-colors group-hover:text-white">MARE</span>
             </span>
-            <span className="mt-1 whitespace-nowrap text-[0.5rem] font-medium uppercase tracking-[0.42em] text-white/60">
+            <span className="mt-1 whitespace-nowrap text-[0.42rem] font-medium uppercase tracking-[0.24em] text-white/60 sm:text-[0.5rem] sm:tracking-[0.36em] md:tracking-[0.42em]">
               Pescados · Mariscos
             </span>
           </span>
@@ -74,7 +74,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <button
             onClick={open}
             className="relative flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-white/10"
