@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { getCatalog } from "@/lib/bluemarket";
 import { Catalog } from "./catalog";
 
 export const metadata: Metadata = {
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
     "Langostinos patagónicos, salmón premium, merluza negra, cortes calidad sashimi y selecciones del día. Cadena de frío garantizada y entrega refrigerada.",
 };
 
-export default function ProductosPage() {
+export default async function ProductosPage() {
+  const { products } = await getCatalog();
   return (
     <>
       <section className="bg-petrol-deep pb-16 pt-32 text-white md:pb-20 md:pt-44">
@@ -24,7 +26,7 @@ export default function ProductosPage() {
         </div>
       </section>
       <Suspense>
-        <Catalog />
+        <Catalog products={products} />
       </Suspense>
     </>
   );

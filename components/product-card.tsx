@@ -44,7 +44,15 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           <p className="display text-lg tabular-nums">{formatPrice(product.price)}</p>
         </div>
         <div className="mt-4">
-          <AddToCart slug={product.slug} name={product.name} />
+          <AddToCart
+            product={{
+              slug: product.slug,
+              name: product.shortName,
+              unit: product.unit,
+              price: product.price,
+              image: product.image,
+            }}
+          />
         </div>
       </div>
     </article>

@@ -4,11 +4,11 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { ProductCard } from "@/components/product-card";
-import { CATEGORIES, PRODUCTS, type Category } from "@/lib/products";
+import { CATEGORIES, type Category, type Product } from "@/lib/products";
 
 type Filter = Category | "todos";
 
-export function Catalog() {
+export function Catalog({ products }: { products: Product[] }) {
   const params = useSearchParams();
   const initial = (params.get("cat") as Filter) || "todos";
   const [filter, setFilter] = useState<Filter>(
@@ -18,7 +18,7 @@ export function Catalog() {
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return PRODUCTS.filter((p) => {
+    return products.filter((p) => {
       const matchesCategory = filter === "todos" || p.category === filter;
       const matchesQuery =
         q === "" ||
@@ -27,7 +27,7 @@ export function Catalog() {
         );
       return matchesCategory && matchesQuery;
     });
-  }, [filter, query]);
+  }, [products, filter, query]);
 
   return (
     <section className="mx-auto max-w-7xl px-6 py-14 md:px-8 md:py-20">

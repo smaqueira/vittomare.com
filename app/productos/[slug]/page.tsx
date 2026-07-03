@@ -6,7 +6,8 @@ import { AddToCart } from "@/components/add-to-cart";
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { ArrowIcon, ClockIcon, SnowflakeIcon } from "@/components/icons";
-import { getProduct, relatedProducts, PRODUCTS, CATEGORIES } from "@/lib/products";
+import { PRODUCTS, CATEGORIES } from "@/lib/products";
+import { getCatalog, getCatalogProduct } from "@/lib/bluemarket";
 import { RECIPES } from "@/lib/recipes";
 import { formatPrice, SITE } from "@/lib/site";
 
@@ -14,13 +15,15 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+// Los slugs locales se prerenderizan; los productos que solo existen en
+// BlueMarket se renderizan bajo demanda (dynamicParams).
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getCatalogProduct(slug);
   if (!product) return {};
   return {
     title: product.name,
@@ -35,12 +38,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const { products: catalog } = await getCatalog();
+  const product = catalog.find((p) => p.slug === slug) ?? PRODUCTS.find((p) => p.slug === slug);
   if (!product) notFound();
 
   const categoryLabel = CATEGORIES.find((c) => c.id === product.category)?.label ?? product.category;
   const recipes = RECIPES.filter((r) => product.recipes.includes(r.slug));
-  const related = relatedProducts(product);
+  const sameCategory = catalog.filter((p) => p.slug !== product.slug && p.category === product.category);
+  const others = catalog.filter((p) => p.slug !== product.slug && p.category !== product.category);
+  const related = [...sameCategory, ...others].slice(0, 3);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -118,7 +124,16 @@ export default async function ProductPage({ params }: Props) {
               <p className="mt-6 max-w-lg leading-relaxed text-ink/70">{product.description}</p>
 
               <div className="mt-8">
-                <AddToCart slug={product.slug} name={product.name} variant="page" />
+                <AddToCart
+                  product={{
+                    slug: product.slug,
+                    name: product.shortName,
+                    unit: product.unit,
+                    price: product.price,
+                    image: product.image,
+                  }}
+                  variant="page"
+                />
               </div>
             </Reveal>
 
@@ -148,6 +163,7 @@ export default async function ProductPage({ params }: Props) {
               </div>
             </Reveal>
 
+            {product.nutrition.kcal > 0 && (
             <Reveal delay={0.1}>
               <div className="mt-10 rounded-3xl border border-ink/10 p-6">
                 <h2 className="text-sm font-semibold">Información nutricional</h2>
@@ -167,6 +183,7 @@ export default async function ProductPage({ params }: Props) {
                 </div>
               </div>
             </Reveal>
+            )}
           </div>
         </div>
 

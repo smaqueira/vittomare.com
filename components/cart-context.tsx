@@ -9,10 +9,17 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { getProduct } from "@/lib/products";
 
-export interface CartItem {
+/** Datos mínimos de un producto para el carrito (snapshot al momento de agregar). */
+export interface CartProduct {
   slug: string;
+  name: string;
+  unit: string;
+  price: number;
+  image: string;
+}
+
+export interface CartItem extends CartProduct {
   qty: number;
 }
 
@@ -23,14 +30,14 @@ interface CartContextValue {
   isOpen: boolean;
   open: () => void;
   close: () => void;
-  add: (slug: string, qty?: number) => void;
+  add: (product: CartProduct, qty?: number) => void;
   setQty: (slug: string, qty: number) => void;
   remove: (slug: string) => void;
   clear: () => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
-const STORAGE_KEY = "vitto-cart-v1";
+const STORAGE_KEY = "vitto-cart-v2";
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -40,7 +47,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setItems(JSON.parse(raw));
+      if (raw) {
+        const parsed = JSON.parse(raw) as CartItem[];
+        if (Array.isArray(parsed)) {
+          setItems(parsed.filter((i) => i && i.slug && typeof i.price === "number" && i.qty > 0));
+        }
+      }
     } catch {
       // storage corrupto o bloqueado: arrancamos con carrito vacío
     }
@@ -56,13 +68,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items, hydrated]);
 
-  const add = useCallback((slug: string, qty = 1) => {
+  const add = useCallback((product: CartProduct, qty = 1) => {
     setItems((prev) => {
-      const existing = prev.find((i) => i.slug === slug);
+      const existing = prev.find((i) => i.slug === product.slug);
       if (existing) {
-        return prev.map((i) => (i.slug === slug ? { ...i, qty: i.qty + qty } : i));
+        return prev.map((i) =>
+          i.slug === product.slug ? { ...i, ...product, qty: i.qty + qty } : i
+        );
       }
-      return [...prev, { slug, qty }];
+      return [...prev, { ...product, qty }];
     });
     setIsOpen(true);
   }, []);
@@ -85,10 +99,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     let count = 0;
     let subtotal = 0;
     for (const item of items) {
-      const product = getProduct(item.slug);
-      if (!product) continue;
       count += item.qty;
-      subtotal += product.price * item.qty;
+      subtotal += item.price * item.qty;
     }
     return { count, subtotal };
   }, [items]);

@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
+      {
+        // Fotos de productos subidas desde el panel BlueMarket (Supabase Storage)
+        protocol: "https",
+        hostname: "*.supabase.co",
+      },
     ],
   },
 };

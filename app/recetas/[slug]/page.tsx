@@ -7,6 +7,7 @@ import { ProductCard } from "@/components/product-card";
 import { ClockIcon, WhatsAppIcon } from "@/components/icons";
 import { getRecipe, RECIPES } from "@/lib/recipes";
 import { getProduct } from "@/lib/products";
+import { getCatalog } from "@/lib/bluemarket";
 import { SITE, waLink } from "@/lib/site";
 
 interface Props {
@@ -37,8 +38,9 @@ export default async function RecetaPage({ params }: Props) {
   const recipe = getRecipe(slug);
   if (!recipe) notFound();
 
+  const { products: catalog } = await getCatalog();
   const products = recipe.products
-    .map((s) => getProduct(s))
+    .map((s) => catalog.find((p) => p.slug === s) ?? getProduct(s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   const jsonLd = {

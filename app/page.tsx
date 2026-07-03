@@ -5,6 +5,7 @@ import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { FishIcon, LeafIcon, SnowflakeIcon, TruckIcon, WhatsAppIcon, ClockIcon, ArrowIcon } from "@/components/icons";
 import { PRODUCTS } from "@/lib/products";
+import { getCatalog } from "@/lib/bluemarket";
 import { RECIPES } from "@/lib/recipes";
 import { PHOTOS, waLink } from "@/lib/site";
 
@@ -15,8 +16,10 @@ const TRUST = [
   { icon: LeafIcon, title: "Origen trazable", text: "Cada producto indica dónde y cómo fue capturado. Sin letra chica." },
 ];
 
-export default function Home() {
-  const featured = PRODUCTS.filter((p) => p.featured).slice(0, 4);
+export default async function Home() {
+  const { products } = await getCatalog();
+  const destacados = products.filter((p) => p.featured);
+  const featured = [...destacados, ...products.filter((p) => !p.featured)].slice(0, 4);
   const recipes = RECIPES.slice(0, 3);
 
   return (
