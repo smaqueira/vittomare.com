@@ -9,7 +9,7 @@ export const SITE = {
   description:
     "Pescados y mariscos premium seleccionados a diario. Cadena de frío garantizada, calidad de restaurante y entrega en el día. Pedí por la web o por WhatsApp.",
   url: "https://vittomare.com", // dominio registrado ✓
-  whatsapp: "5491100000000", // EDITAR: número real de WhatsApp Business
+  whatsapp: "5491166681195", // +54 9 11 6668-1195 ✓
   email: "hola@vittomare.com",
   instagram: "https://instagram.com/vittomare",
   locale: "es_AR",
