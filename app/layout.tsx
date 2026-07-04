@@ -5,6 +5,8 @@ import { CartDrawer } from "@/components/cart-drawer";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { ChatWidget } from "@/components/chat-widget";
+import { getCatalog } from "@/lib/bluemarket";
 import { PHOTOS, SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -74,11 +76,19 @@ const organizationJsonLd = {
   areaServed: "AR",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { products } = await getCatalog();
+  const chatProducts = products.map((p) => ({
+    name: p.name,
+    description: p.description,
+    price: p.price,
+    unit: p.unit,
+    category: p.category,
+  }));
   return (
     <html lang="es-AR" className={`${montserrat.variable} ${playfair.variable}`}>
       <body className="antialiased">
@@ -92,6 +102,7 @@ export default function RootLayout({
           <Footer />
           <CartDrawer />
           <WhatsAppButton />
+          <ChatWidget products={chatProducts} />
         </CartProvider>
       </body>
     </html>
