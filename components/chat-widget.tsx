@@ -57,16 +57,34 @@ export function ChatWidget({ products }: { products: ChatProduct[] }) {
 
   return (
     <>
-      {/* Botón flotante (a la izquierda del de WhatsApp) */}
+      {/* Botón flotante (encima del de WhatsApp, con separación) */}
       {!open && (
         <button
           onClick={() => setOpen(true)}
           aria-label="Abrir chat de consultas"
-          className="fixed bottom-5 right-22 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#5BAAB0] text-white shadow-[0_8px_30px_rgba(11,18,21,0.35)] transition-transform hover:scale-105 md:bottom-8 md:right-26"
-          style={{ right: "calc(1.25rem + 3.5rem + 0.75rem)" }}
+          className="fixed z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#5BAAB0] text-white shadow-[0_8px_30px_rgba(91,170,176,0.4)] transition-transform hover:scale-105 group"
+          style={{ bottom: "calc(1.25rem + 3.5rem + 1.25rem)", right: "1.25rem" }}
         >
-          <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z" />
+          {/* Tooltip */}
+          <span className="pointer-events-none absolute right-16 whitespace-nowrap rounded-lg bg-[#0D1326] px-3 py-1.5 text-xs font-medium text-[#E6ECEF] opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
+            Consultá precios
+          </span>
+          {/* Chat bubble + sparkle (IA) */}
+          <svg viewBox="0 0 28 28" fill="none" className="h-7 w-7">
+            {/* Burbuja principal */}
+            <path
+              d="M4 6.5C4 5.12 5.12 4 6.5 4h15C22.88 4 24 5.12 24 6.5v10c0 1.38-1.12 2.5-2.5 2.5H10l-5 4.5V19H6.5C5.12 19 4 17.88 4 16.5v-10Z"
+              fill="white"
+              fillOpacity={0.95}
+            />
+            {/* Estrella / chispa IA — arriba derecha */}
+            <g transform="translate(17.5,3)">
+              <path d="M3 0 L3.6 2.4 L6 3 L3.6 3.6 L3 6 L2.4 3.6 L0 3 L2.4 2.4Z" fill="white" fillOpacity={0.95} />
+            </g>
+            {/* Puntitos en la burbuja */}
+            <circle cx="10" cy="11.5" r="1.2" fill="#5BAAB0" />
+            <circle cx="14" cy="11.5" r="1.2" fill="#5BAAB0" />
+            <circle cx="18" cy="11.5" r="1.2" fill="#5BAAB0" />
           </svg>
         </button>
       )}

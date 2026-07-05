@@ -6,32 +6,40 @@ import { ArrowIcon } from "@/components/icons";
 import { PHOTOS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Nuestra historia — Cómo elegimos, cuidamos y entregamos",
+  title: "Nuestra historia — El mar argentino, elegido con criterio",
   description:
-    "La historia de Vitto Mare: selección diaria en el mercado, cadena de frío sin cortes, empaque al vacío y entrega refrigerada. Así trabajamos.",
+    "Vitto Mare nació para acercar pescados y mariscos premium del mar argentino a cada mesa, con la misma exigencia de los mejores cocineros: selección, control de calidad, empaque y entrega cuidados en cada paso.",
 };
 
 const PROCESS = [
   {
     num: "01",
     title: "Selección",
-    text: "Cada mañana recorremos el mercado y elegimos pieza por pieza: ojos brillantes, agallas rojas, carne firme. Lo que no pasa el examen, no entra.",
+    text: "Elegimos cada producto por su origen, temporada y método de procesamiento. No todo lo que ofrece el mar llega a Vitto Mare. Solo aquello que cumple con nuestros estándares.",
   },
   {
     num: "02",
     title: "Control de calidad",
-    text: "Doble inspección: al recibir la mercadería y antes de empacar cada pedido. Temperatura, textura y aroma se controlan en ambos puntos.",
+    text: "Cada lote es revisado cuidadosamente: temperatura, textura, presentación, trazabilidad. La excelencia no depende de una sola decisión. Es el resultado de muchas decisiones correctas.",
   },
   {
     num: "03",
     title: "Empaque",
-    text: "Envasado individual al vacío, etiquetado con origen, fecha y lote. El vacío protege la textura y duplica la vida útil en tu freezer.",
+    text: "Protegemos cada producto para conservar sus condiciones originales. La cadena de frío no es un procedimiento. Es un compromiso.",
   },
   {
     num: "04",
     title: "Entrega",
-    text: "Transporte refrigerado con temperatura registrada durante todo el viaje. El frío que empezó en el barco termina en tu heladera.",
+    text: "Nuestro trabajo termina cuando el producto llega a destino tal como fue seleccionado. Porque cuidar el recorrido también forma parte de cuidar el producto.",
   },
+];
+
+const COMPROMISO = [
+  "Respetar el mar es respetar cada producto.",
+  "La confianza se construye con transparencia.",
+  "La calidad se demuestra en cada detalle.",
+  "Solo ofrecemos lo que elegiríamos para nuestra propia mesa.",
+  "Porque el verdadero lujo nunca necesita exagerar.",
 ];
 
 export default function NosotrosPage() {
@@ -40,8 +48,8 @@ export default function NosotrosPage() {
       {/* Hero */}
       <section className="relative flex min-h-[70vh] items-end overflow-hidden bg-petrol-deep text-white">
         <Image
-          src={PHOTOS.oceanAerial}
-          alt="Vista aérea del océano rompiendo en la costa"
+          src={PHOTOS.oceanSunset}
+          alt="Amanecer sobre el mar argentino, un barco regresando después de una jornada de pesca"
           fill
           priority
           sizes="100vw"
@@ -51,38 +59,46 @@ export default function NosotrosPage() {
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-16 pt-44 md:px-8">
           <p className="kicker text-aqua">Nuestra historia</p>
           <h1 className="display mt-4 max-w-3xl text-4xl md:text-6xl">
-            Obsesionados con el mar desde antes de tener nombre.
+            El mar argentino merece otro lugar en la mesa.
           </h1>
+          <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-white/70">
+            Argentina posee uno de los litorales marítimos más extensos y ricos
+            del mundo. Sin embargo, encontrar pescados y mariscos que conserven
+            su verdadera calidad sigue siendo una excepción. Vitto Mare nació
+            para cambiar esa realidad. No vendemos simplemente productos del
+            mar: elegimos cada uno con el respeto que merece su origen.
+          </p>
         </div>
       </section>
 
-      {/* Historia */}
+      {/* Una historia que comenzó con una pregunta */}
       <section className="mx-auto max-w-7xl px-6 py-24 md:px-8 md:py-32">
         <div className="grid gap-12 md:grid-cols-2 lg:gap-20">
           <Reveal>
-            <p className="display text-2xl leading-snug text-petrol md:text-3xl">
-              Vitto Mare nació de una frustración simple: en Argentina, país con
-              miles de kilómetros de costa, conseguir pescado realmente bueno era
-              casi imposible sin conocer a alguien.
+            <p className="kicker text-ocean">Una historia que comenzó con una pregunta</p>
+            <p className="display mt-4 text-2xl leading-snug text-petrol md:text-3xl">
+              ¿Cómo puede ser que un país rodeado por el mar tenga tan poco
+              acceso a pescado realmente bien seleccionado?
             </p>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="space-y-6 text-base leading-relaxed text-ink/65">
               <p>
-                Nosotros conocíamos a ese alguien. Años de relación con pescadores,
-                plantas y frigoríficos de la Patagonia nos enseñaron dónde está la
-                diferencia entre un langostino y <em>el</em> langostino: en la captura,
-                en el congelado a bordo, en cada eslabón de la cadena de frío.
+                Esa pregunta nos llevó a recorrer puertos, a conversar con
+                pescadores, a visitar plantas procesadoras. A entender cómo
+                trabaja la gente que dedica su vida al mar.
               </p>
               <p>
-                Decidimos que esa calidad —la que se sirve en los restaurantes que
-                admiramos— tenía que poder llegar a una mesa de casa. Sin misterio,
-                sin letra chica, con el origen escrito en cada etiqueta.
+                Descubrimos que la calidad no aparece al final del camino.
+                Comienza mucho antes: en la forma de capturar, en el tiempo
+                que transcurre hasta su procesamiento, en la cadena de frío,
+                en la trazabilidad, en el cuidado con el que cada producto es
+                tratado desde el primer instante.
               </p>
               <p>
-                Hoy seleccionamos a mano cada pieza que vendemos. Somos chicos a
-                propósito: el día que no podamos elegir pieza por pieza, preferimos
-                no crecer.
+                Así nació Vitto Mare, con una idea simple: acercar a cada
+                hogar argentino productos del mar seleccionados con el mismo
+                nivel de exigencia que inspira a los mejores cocineros.
               </p>
             </div>
           </Reveal>
@@ -95,19 +111,60 @@ export default function NosotrosPage() {
           <div className="relative aspect-[16/8] overflow-hidden rounded-[2rem]">
             <Image
               src={PHOTOS.fisherman}
-              alt="Pescador sosteniendo un salmón recién capturado en el mar"
+              alt="Manos de un pescador sosteniendo una captura sobre hielo"
               fill
               sizes="(max-width: 1280px) 100vw, 1280px"
               className="object-cover"
             />
           </div>
-          <p className="mt-4 text-center text-xs text-ink/40">
-            La calidad empieza mucho antes que nosotros: empieza en el barco.
-          </p>
         </Reveal>
       </section>
 
-      {/* Proceso: cadena de frío */}
+      {/* Lo que aprendimos del mar */}
+      <section className="bg-petrol-deep text-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 md:grid-cols-2 md:px-8 md:py-32 lg:gap-20">
+          <Reveal>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
+              <Image
+                src={PHOTOS.seafoodIce}
+                alt="Cajas con producto recién procesado sobre hielo, con trazabilidad"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+          <div>
+            <Reveal>
+              <p className="kicker text-aqua">Lo que aprendimos del mar</p>
+              <h2 className="display mt-4 text-3xl md:text-4xl">
+                El mar recompensa a quienes saben esperar.
+              </h2>
+              <p className="mt-6 max-w-md text-base font-light leading-relaxed text-white/70">
+                Y exige respeto en cada paso. Aprendimos que un buen pescado
+                no depende únicamente de la especie. Depende de cómo fue
+                obtenido, de quién lo capturó, de cómo fue conservado, de
+                mantener intacta la cadena de frío, de conocer su origen, de
+                poder seguir su recorrido hasta la mesa.
+              </p>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <p className="mt-6 max-w-md text-base font-light leading-relaxed text-white/70">
+                Por eso trabajamos con productos cuya calidad puede
+                demostrarse, no explicarse: pescados premium, mariscos
+                premium, langostinos, merluza, salmón y otras especies
+                seleccionadas por su excelencia, su procedencia y el cuidado
+                recibido durante todo el proceso.
+              </p>
+              <p className="mt-4 max-w-md text-sm font-medium italic text-aqua">
+                Porque el verdadero sabor comienza mucho antes de cocinar.
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Cómo trabajamos */}
       <section className="mx-auto max-w-7xl px-6 py-24 md:px-8 md:py-32">
         <Reveal>
           <p className="kicker text-ocean">Cómo trabajamos</p>
@@ -128,17 +185,84 @@ export default function NosotrosPage() {
         </div>
       </section>
 
-      {/* Cierre con chef */}
-      <section className="bg-petrol-deep text-white">
+      {/* Nuestra Filosofía */}
+      <section className="bg-sand/50">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 md:grid-cols-2 md:px-8 md:py-32 lg:gap-20">
           <Reveal>
-            <p className="kicker text-aqua">El estándar</p>
-            <h2 className="display mt-4 text-4xl md:text-5xl">
-              Si no se lo serviríamos a un chef, no te lo vendemos a vos.
+            <p className="kicker text-ocean">Nuestra filosofía</p>
+            <h2 className="display mt-4 text-3xl md:text-4xl">
+              No buscamos tener el catálogo más grande.
             </h2>
-            <p className="mt-6 max-w-md text-base font-light leading-relaxed text-white/70">
-              Varios de nuestros clientes cocinan profesionalmente. Ese es el listón:
-              cada caja que sale tiene que resistir el ojo de alguien que vive de esto.
+            <div className="mt-6 max-w-md space-y-4 text-base leading-relaxed text-ink/65">
+              <p>
+                Buscamos ofrecer aquello en lo que realmente confiamos.
+                Preferimos seleccionar menos, conocer el origen de cada
+                producto, trabajar con quienes comparten nuestros valores y
+                mantener el control antes que crecer sin criterio.
+              </p>
+              <p>
+                Creemos que el respeto por el mar también se demuestra
+                sabiendo decir que no. Cada pieza que llega a Vitto Mare
+                representa el trabajo de muchas personas. Nuestra
+                responsabilidad es honrar ese trabajo.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
+              <Image
+                src={PHOTOS.chefCopper}
+                alt="Chef preparando un plato donde el producto del mar es el protagonista"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Nuestro Compromiso */}
+      <section className="relative overflow-hidden">
+        <Image
+          src={PHOTOS.fineDining}
+          alt="Mesa servida con un plato de pescado, luz natural y estética elegante"
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-ink/70" />
+        <div className="relative z-10 mx-auto max-w-3xl px-6 py-28 text-center text-white md:py-36">
+          <Reveal>
+            <p className="kicker text-aqua">Nuestro compromiso</p>
+          </Reveal>
+          <ul className="mt-8 space-y-5">
+            {COMPROMISO.map((frase, i) => (
+              <Reveal key={frase} delay={i * 0.08}>
+                <li className="display text-2xl leading-snug md:text-3xl">{frase}</li>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Cierre */}
+      <section className="bg-petrol-deep text-white">
+        <div className="mx-auto max-w-3xl px-6 py-28 text-center md:py-36 md:px-8">
+          <Reveal>
+            <h2 className="display text-3xl md:text-5xl">
+              El mar argentino, elegido con criterio.
+            </h2>
+            <p className="mt-6 text-base font-light leading-relaxed text-white/70">
+              Creemos que una buena comida comienza mucho antes de la cocina.
+              Empieza en el origen, continúa en cada decisión, y termina
+              cuando el producto llega a la mesa conservando todo aquello que
+              el mar le dio. Ese es el camino que elegimos recorrer, cada
+              día, en cada selección, en cada entrega.
+            </p>
+            <p className="mt-6 text-lg font-medium italic text-aqua">
+              Porque Vitto Mare no busca vender pescado. Busca compartir lo
+              mejor del mar argentino con el respeto que merece.
             </p>
             <Link
               href="/productos"
@@ -146,17 +270,6 @@ export default function NosotrosPage() {
             >
               Ver el catálogo <ArrowIcon />
             </Link>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
-              <Image
-                src={PHOTOS.chefCopper}
-                alt="Chef emplatando bajo lámparas de cobre en cocina profesional"
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
           </Reveal>
         </div>
       </section>
