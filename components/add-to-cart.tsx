@@ -11,8 +11,22 @@ interface AddToCartProps {
 
 export function AddToCart({ product, variant = "card" }: AddToCartProps) {
   const { add } = useCart();
+  const sinPrecio = !product.price || product.price === 0;
 
   if (variant === "card") {
+    if (sinPrecio) {
+      return (
+        <a
+          href={waLink(`Hola Vitto Mare, quiero consultar precio y disponibilidad de: ${product.name}.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex w-full items-center justify-center gap-2 rounded-full border border-petrol py-3 text-sm font-medium text-petrol transition-all duration-300 hover:bg-petrol hover:text-white"
+        >
+          <WhatsAppIcon className="h-4 w-4" />
+          Consultar precio
+        </a>
+      );
+    }
     return (
       <div className="flex items-center gap-2">
         <button
@@ -31,6 +45,20 @@ export function AddToCart({ product, variant = "card" }: AddToCartProps) {
           <WhatsAppIcon className="h-4 w-4" />
         </a>
       </div>
+    );
+  }
+
+  if (sinPrecio) {
+    return (
+      <a
+        href={waLink(`Hola Vitto Mare, quiero consultar precio y disponibilidad de: ${product.name}.`)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-petrol px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-ocean hover:shadow-[0_12px_32px_rgba(14,58,71,0.35)]"
+      >
+        <WhatsAppIcon className="h-4 w-4" />
+        Consultar precio por WhatsApp
+      </a>
     );
   }
 

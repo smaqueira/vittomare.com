@@ -41,7 +41,11 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         </Link>
         <p className="mt-1 text-sm text-ink/50">{product.unit}</p>
         <div className="mt-3 flex items-baseline gap-2">
-          <p className="display text-lg tabular-nums">{formatPrice(product.price)}</p>
+          {product.price ? (
+            <p className="display text-lg tabular-nums">{formatPrice(product.price)}</p>
+          ) : (
+            <p className="text-sm font-medium text-ocean">Precio a consultar</p>
+          )}
         </div>
         <div className="mt-4">
           <AddToCart

@@ -117,8 +117,14 @@ export default async function ProductPage({ params }: Props) {
               <p className="mt-3 text-lg font-light italic text-ink/55">{product.highlight}</p>
 
               <div className="mt-6 flex items-baseline gap-3">
-                <p className="display text-3xl tabular-nums">{formatPrice(product.price)}</p>
-                <p className="text-sm text-ink/50">{product.unit}</p>
+                {product.price ? (
+                  <>
+                    <p className="display text-3xl tabular-nums">{formatPrice(product.price)}</p>
+                    <p className="text-sm text-ink/50">{product.unit}</p>
+                  </>
+                ) : (
+                  <p className="text-lg font-medium text-ocean">Precio variable — consultá por WhatsApp</p>
+                )}
               </div>
 
               <p className="mt-6 max-w-lg leading-relaxed text-ink/70">{product.description}</p>
