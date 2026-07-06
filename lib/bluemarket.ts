@@ -130,7 +130,7 @@ export async function getCatalog(): Promise<Catalog> {
   if (!tiendaId) return { products: PRODUCTS, source: "local" };
 
   const productos = await bmFetch<BMProducto[]>(
-    `productos?pescaderia_id=eq.${tiendaId}&disponible=eq.true&select=id,nombre,descripcion,precio,unidad,categoria,foto_url,destacado&order=destacado.desc,nombre.asc`
+    `productos?pescaderia_id=eq.${tiendaId}&disponible=eq.true&stock=gt.0&select=id,nombre,descripcion,precio,unidad,categoria,foto_url,destacado&order=destacado.desc,nombre.asc`
   );
   if (!productos || productos.length === 0) {
     return { products: PRODUCTS, source: "local" };
