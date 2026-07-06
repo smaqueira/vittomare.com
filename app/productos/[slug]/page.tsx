@@ -99,7 +99,7 @@ export default async function ProductPage({ params }: Props) {
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition-transform duration-[1.8s] ease-out group-hover:scale-110"
+                className="object-cover object-left transition-transform duration-[1.8s] ease-out group-hover:scale-110"
               />
               {product.badge && (
                 <span className="absolute left-5 top-5 rounded-full bg-cream/90 px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-petrol backdrop-blur">
