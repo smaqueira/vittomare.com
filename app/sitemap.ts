@@ -1,29 +1,22 @@
-import type { MetadataRoute } from "next";
-import { PRODUCTS } from "@/lib/products";
-import { RECIPES } from "@/lib/recipes";
-import { SITE } from "@/lib/site";
+import { MetadataRoute } from 'next'
+import { getCatalog } from '@/lib/bluemarket'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/productos", "/recetas", "/nosotros", "/envios"].map((path) => ({
-    url: `${SITE.url}${path}`,
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const base = 'https://vittomare.com'
+  const { products } = await getCatalog()
+
+  const productUrls = products.map(p => ({
+    url: `${base}/productos/${p.slug}`,
     lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.8,
-  }));
+    changeFrequency: 'weekly' as const,
+    priority: 0.8,
+  }))
 
-  const productPages = PRODUCTS.map((p) => ({
-    url: `${SITE.url}/productos/${p.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.7,
-  }));
-
-  const recipePages = RECIPES.map((r) => ({
-    url: `${SITE.url}/recetas/${r.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  return [...staticPages, ...productPages, ...recipePages];
+  return [
+    { url: base, lastModified: new Date(), changeFrequency: 'daily' as const, priority: 1 },
+    { url: `${base}/productos`, lastModified: new Date(), changeFrequency: 'daily' as const, priority: 0.9 },
+    { url: `${base}/recetas`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.7 },
+    { url: `${base}/nosotros`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.5 },
+    ...productUrls,
+  ]
 }
