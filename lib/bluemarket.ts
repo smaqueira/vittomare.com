@@ -28,6 +28,7 @@ interface BMProducto {
   unidad: string | null;
   categoria: string | null;
   foto_url: string | null;
+  foto_real_url: string | null;
   destacado: boolean | null;
 }
 
@@ -67,6 +68,17 @@ async function bmFetch<T>(path: string): Promise<T | null> {
   }
 }
 
+/** La foto real del producto manda; la publicitaria/genérica es el respaldo. */
+function bmImage(bm: BMProducto): string | undefined {
+  return bm.foto_real_url?.trim() || bm.foto_url?.trim() || undefined;
+}
+
+/** Las fotos cargadas (real + publicitaria), sin duplicados, para el carrusel. */
+function bmImages(bm: BMProducto): string[] {
+  const urls = [bm.foto_real_url?.trim(), bm.foto_url?.trim()].filter((u): u is string => Boolean(u));
+  return [...new Set(urls)];
+}
+
 function mergeWithLocal(bm: BMProducto): Product {
   const key = normalize(bm.nombre);
   const local = PRODUCTS.find(
@@ -75,6 +87,7 @@ function mergeWithLocal(bm: BMProducto): Product {
       normalize(p.shortName) === key ||
       normalize(p.slug) === key
   );
+  const fotos = bmImages(bm);
 
   if (local) {
     return {
@@ -82,7 +95,8 @@ function mergeWithLocal(bm: BMProducto): Product {
       category: bm.categoria?.trim() || local.category,
       price: bm.precio,
       unit: bm.unidad?.trim() || local.unit,
-      image: bm.foto_url?.trim() || local.image,
+      image: bmImage(bm) || local.image,
+      images: fotos.length > 0 ? fotos : local.images,
       featured: bm.destacado ?? local.featured,
       badge: bm.destacado ? local.badge ?? "Destacado" : local.badge,
       description: bm.descripcion?.trim() || local.description,
@@ -102,7 +116,8 @@ function mergeWithLocal(bm: BMProducto): Product {
       bm.descripcion?.trim() ||
       "Producto recién ingresado al mercado, seleccionado con el mismo estándar de siempre: frescura verificada y cadena de frío garantizada.",
     highlight: "Recién llegado del mercado.",
-    image: bm.foto_url?.trim() || PHOTOS.seafoodIce,
+    image: bmImage(bm) || PHOTOS.seafoodIce,
+    images: fotos.length > 0 ? fotos : undefined,
     cookTime: "Según corte — te asesoramos por WhatsApp",
     cookTip:
       "Cada partida tiene su punto justo. Escribinos y te decimos cómo sacarle el máximo a esta pieza.",
@@ -129,7 +144,7 @@ export async function getCatalog(): Promise<Catalog> {
   if (!tiendaId) return { products: [], source: "empty" };
 
   const productos = await bmFetch<BMProducto[]>(
-    `productos?pescaderia_id=eq.${tiendaId}&disponible=eq.true&select=id,nombre,descripcion,precio,unidad,categoria,foto_url,destacado&order=destacado.desc,nombre.asc`
+    `productos?pescaderia_id=eq.${tiendaId}&disponible=eq.true&select=id,nombre,descripcion,precio,unidad,categoria,foto_url,foto_real_url,destacado&order=destacado.desc,nombre.asc`
   );
   if (!productos || productos.length === 0) {
     return { products: [], source: "empty" };

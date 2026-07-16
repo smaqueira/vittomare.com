@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
+import { ImageCarousel } from "@/components/image-carousel";
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { ArrowIcon, ClockIcon, SnowflakeIcon } from "@/components/icons";
@@ -95,10 +96,9 @@ export default async function ProductPage({ params }: Props) {
           {/* Imagen protagonista */}
           <Reveal y={16}>
             <div className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-mist lg:sticky lg:top-28">
-              <Image
-                src={product.image}
+              <ImageCarousel
+                images={product.images ?? [product.image]}
                 alt={product.name}
-                fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-left transition-transform duration-[1.8s] ease-out group-hover:scale-110"

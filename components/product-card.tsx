@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
 import { formatPrice } from "@/lib/site";
 import { AddToCart } from "./add-to-cart";
+import { ImageCarousel } from "./image-carousel";
 
 export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   return (
@@ -11,10 +11,9 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         href={`/productos/${product.slug}`}
         className="relative block aspect-[4/5] overflow-hidden rounded-3xl bg-mist"
       >
-        <Image
-          src={product.image}
+        <ImageCarousel
+          images={product.images ?? [product.image]}
           alt={product.name}
-          fill
           priority={priority}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover object-left transition-transform duration-700 ease-out group-hover:scale-[1.06]"

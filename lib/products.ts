@@ -48,6 +48,7 @@ export interface Product {
   description: string;
   highlight: string; // frase corta estilo editorial
   image: string;
+  images?: string[]; // si hay más de una (ej: foto publicitaria + foto real), rotan en carrusel
   cookTime: string;
   cookTip: string;
   storage: string;
