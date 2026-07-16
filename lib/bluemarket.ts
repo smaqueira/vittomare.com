@@ -1,4 +1,4 @@
-import { PRODUCTS, type Category, type Product } from "./products";
+import { PRODUCTS, type Product } from "./products";
 import { PHOTOS } from "./site";
 
 /**
@@ -51,14 +51,6 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-function mapCategoria(categoria: string | null): Category {
-  const c = normalize(categoria ?? "");
-  if (c.includes("pescado") || c.includes("fresco")) return "pescados";
-  if (c.includes("marisco") || c.includes("congelado")) return "mariscos";
-  if (c.includes("sushi") || c.includes("sashimi")) return "sushi";
-  return "seleccion";
-}
-
 async function bmFetch<T>(path: string): Promise<T | null> {
   if (!BM_URL || !BM_KEY) return null;
   try {
@@ -85,6 +77,7 @@ function mergeWithLocal(bm: BMProducto): Product {
   if (local) {
     return {
       ...local,
+      category: bm.categoria?.trim() || local.category,
       price: bm.precio,
       unit: bm.unidad?.trim() || local.unit,
       image: bm.foto_url?.trim() || local.image,
@@ -94,12 +87,11 @@ function mergeWithLocal(bm: BMProducto): Product {
     };
   }
 
-  const category = mapCategoria(bm.categoria);
   return {
     slug: slugify(bm.nombre),
     name: bm.nombre,
     shortName: bm.nombre,
-    category,
+    category: bm.categoria?.trim() || "Selecciones",
     price: bm.precio,
     unit: bm.unidad?.trim() || "Por unidad",
     origin: "Selección Vitto Mare del día",

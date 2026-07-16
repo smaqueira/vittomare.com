@@ -1,6 +1,8 @@
 import { img } from "./site";
 
-export type Category = "pescados" | "mariscos" | "sushi" | "seleccion";
+// Categoría del producto. Para el catálogo local es un slug fijo; para
+// BlueMarket es el nombre real que se cargó en el panel (ej: "Cefalópodos").
+export type Category = string;
 
 export const CATEGORIES: { id: Category; label: string }[] = [
   { id: "pescados", label: "Pescados" },
@@ -8,6 +10,31 @@ export const CATEGORIES: { id: Category; label: string }[] = [
   { id: "sushi", label: "Sushi & Sashimi" },
   { id: "seleccion", label: "Selecciones" },
 ];
+
+/** URL-safe id para una categoría (usado en /productos?cat=...). */
+export function slugifyCategory(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** Nombre a mostrar de una categoría: usa el mapeo local si lo conoce, si no la muestra tal cual. */
+export function categoryLabel(category: string): string {
+  return CATEGORIES.find((c) => c.id === slugifyCategory(category))?.label ?? category;
+}
+
+/** Categorías realmente presentes en un catálogo, en orden de aparición. */
+export function deriveCategories(products: Product[]): { id: string; label: string }[] {
+  const seen = new Map<string, string>();
+  for (const p of products) {
+    const id = slugifyCategory(p.category);
+    if (!seen.has(id)) seen.set(id, categoryLabel(p.category));
+  }
+  return [...seen.entries()].map(([id, label]) => ({ id, label }));
+}
 
 export interface Product {
   slug: string;

@@ -6,7 +6,7 @@ import { AddToCart } from "@/components/add-to-cart";
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { ArrowIcon, ClockIcon, SnowflakeIcon } from "@/components/icons";
-import { PRODUCTS, CATEGORIES } from "@/lib/products";
+import { PRODUCTS, categoryLabel, slugifyCategory } from "@/lib/products";
 import { getCatalog, getCatalogProduct } from "@/lib/bluemarket";
 import { RECIPES } from "@/lib/recipes";
 import { formatPrice, SITE } from "@/lib/site";
@@ -42,7 +42,7 @@ export default async function ProductPage({ params }: Props) {
   const product = catalog.find((p) => p.slug === slug) ?? PRODUCTS.find((p) => p.slug === slug);
   if (!product) notFound();
 
-  const categoryLabel = CATEGORIES.find((c) => c.id === product.category)?.label ?? product.category;
+  const catLabel = categoryLabel(product.category);
   const recipes = RECIPES.filter((r) => product.recipes.includes(r.slug));
   const sameCategory = catalog.filter((p) => p.slug !== product.slug && p.category === product.category);
   const others = catalog.filter((p) => p.slug !== product.slug && p.category !== product.category);
@@ -82,8 +82,8 @@ export default async function ProductPage({ params }: Props) {
             Catálogo
           </Link>
           <span className="mx-2">/</span>
-          <Link href={`/productos?cat=${product.category}`} className="transition-colors hover:text-petrol">
-            {categoryLabel}
+          <Link href={`/productos?cat=${slugifyCategory(product.category)}`} className="transition-colors hover:text-petrol">
+            {catLabel}
           </Link>
           <span className="mx-2">/</span>
           <span className="text-ink/70">{product.shortName}</span>
@@ -112,7 +112,7 @@ export default async function ProductPage({ params }: Props) {
           {/* Ficha */}
           <div>
             <Reveal y={16}>
-              <p className="kicker text-ocean">{categoryLabel}</p>
+              <p className="kicker text-ocean">{catLabel}</p>
               <h1 className="display mt-3 text-4xl md:text-5xl">{product.name}</h1>
               <p className="mt-3 text-lg font-light italic text-ink/55">{product.highlight}</p>
 

@@ -4,22 +4,23 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { ProductCard } from "@/components/product-card";
-import { CATEGORIES, type Category, type Product } from "@/lib/products";
+import { deriveCategories, slugifyCategory, type Product } from "@/lib/products";
 
-type Filter = Category | "todos";
+type Filter = string;
 
 export function Catalog({ products }: { products: Product[] }) {
   const params = useSearchParams();
-  const initial = (params.get("cat") as Filter) || "todos";
+  const categories = useMemo(() => deriveCategories(products), [products]);
+  const initial = params.get("cat") || "todos";
   const [filter, setFilter] = useState<Filter>(
-    CATEGORIES.some((c) => c.id === initial) ? initial : "todos"
+    categories.some((c) => c.id === initial) ? initial : "todos"
   );
   const [query, setQuery] = useState("");
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return products.filter((p) => {
-      const matchesCategory = filter === "todos" || p.category === filter;
+      const matchesCategory = filter === "todos" || slugifyCategory(p.category) === filter;
       const matchesQuery =
         q === "" ||
         [p.name, p.origin, p.description, p.fishing].some((field) =>
@@ -33,7 +34,7 @@ export function Catalog({ products }: { products: Product[] }) {
     <section className="mx-auto max-w-7xl px-6 py-14 md:px-8 md:py-20">
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoría">
-          {([{ id: "todos" as const, label: "Todos" }, ...CATEGORIES]).map((cat) => (
+          {([{ id: "todos" as const, label: "Todos" }, ...categories]).map((cat) => (
             <button
               key={cat.id}
               onClick={() => setFilter(cat.id)}
