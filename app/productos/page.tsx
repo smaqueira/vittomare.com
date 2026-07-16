@@ -3,6 +3,11 @@ import { Suspense } from "react";
 import { getCatalog } from "@/lib/bluemarket";
 import { Catalog } from "./catalog";
 
+// La disponibilidad de stock cambia en vivo desde BlueMarket: esta página
+// se renderiza en cada visita, nunca desde un HTML estático que pueda
+// sobrevivir viejo a un redeploy.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Catálogo de pescados y mariscos premium",
   description:

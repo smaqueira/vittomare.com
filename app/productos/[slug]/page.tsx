@@ -15,8 +15,10 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-// Los slugs locales se prerenderizan; los productos que solo existen en
-// BlueMarket se renderizan bajo demanda (dynamicParams).
+// El precio y la disponibilidad dependen de BlueMarket en vivo: se
+// renderiza en cada visita, nunca desde un HTML estático viejo.
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
 }

@@ -9,6 +9,9 @@ import { getCatalog } from "@/lib/bluemarket";
 import { RECIPES } from "@/lib/recipes";
 import { PHOTOS, waLink } from "@/lib/site";
 
+// El catálogo de destacados depende de disponibilidad en vivo de BlueMarket.
+export const dynamic = "force-dynamic";
+
 const TRUST = [
   { icon: SnowflakeIcon, title: "Cadena de frío garantizada", text: "Del barco a tu puerta sin cortar el frío, con transporte refrigerado propio." },
   { icon: FishIcon, title: "Selección diaria", text: "Elegimos pieza por pieza cada mañana. Lo que no nos convence, no se vende." },
