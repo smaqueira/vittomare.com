@@ -18,7 +18,7 @@ import { PHOTOS } from "./site";
 const BM_URL = process.env.BLUEMARKET_SUPABASE_URL;
 const BM_KEY = process.env.BLUEMARKET_SUPABASE_ANON_KEY;
 const BM_SLUG = process.env.BLUEMARKET_TIENDA_SLUG ?? "vitto-mare";
-const REVALIDATE = 300; // segundos
+const REVALIDATE = 60; // segundos — la disponibilidad de stock debe sentirse casi al instante
 
 interface BMProducto {
   id: string;
