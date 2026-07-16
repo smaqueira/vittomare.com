@@ -63,19 +63,19 @@ export function Hero() {
           >
             Comprar ahora
           </Link>
-          <a
-            href="#destacados"
+          <Link
+            href="/productos"
             className="w-full rounded-full border border-white/35 px-9 py-4 text-sm font-semibold text-white backdrop-blur transition-all duration-300 hover:border-white hover:bg-white/10 sm:w-auto"
           >
             Ver catálogo
-          </a>
+          </Link>
         </motion.div>
       </div>
 
       {/* Indicador de scroll */}
       <motion.a
-        href="#destacados"
-        aria-label="Bajar al catálogo"
+        href="#contenido"
+        aria-label="Bajar al contenido"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 1 }}

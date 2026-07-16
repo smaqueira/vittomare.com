@@ -30,7 +30,7 @@ export default async function Home() {
       <Hero />
 
       {/* Barra de confianza */}
-      <section className="border-b border-ink/5 bg-cream">
+      <section id="contenido" className="scroll-mt-4 border-b border-ink/5 bg-cream">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:grid-cols-2 md:px-8 lg:grid-cols-4 lg:py-20">
           {TRUST.map((item, i) => (
             <Reveal key={item.title} delay={i * 0.08}>
