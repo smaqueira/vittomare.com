@@ -5,12 +5,14 @@ import { PHOTOS } from "./site";
  * Integración con BlueMarket (panel de gestión de la tienda).
  *
  * El sitio lee el catálogo desde el Supabase de BlueMarket cada 5 minutos:
- * los productos que se cargan en el panel aparecen acá con su precio vigente.
+ * los productos disponibles que se cargan en el panel aparecen acá con su
+ * precio vigente.
  * - Si el nombre coincide con un producto editorial local, se fusionan:
- *   BlueMarket manda en precio/foto/unidad, lo editorial (origen, cocción,
- *   maridaje, nutrición, recetas) se conserva.
- * - Si BlueMarket está vacío o no responde, el sitio muestra el catálogo
- *   local completo, como hasta ahora. Nunca se rompe ni queda vacío.
+ *   BlueMarket manda en precio/foto/categoría/unidad, lo editorial (origen,
+ *   cocción, maridaje, nutrición, recetas) se conserva.
+ * - Si BlueMarket no tiene nada disponible, el catálogo público queda
+ *   vacío: nunca se rellena con productos de muestra que en realidad no
+ *   están a la venta.
  */
 
 const BM_URL = process.env.BLUEMARKET_SUPABASE_URL;
@@ -31,7 +33,7 @@ interface BMProducto {
 
 export interface Catalog {
   products: Product[];
-  source: "bluemarket" | "local";
+  source: "bluemarket" | "empty";
 }
 
 function normalize(text: string): string {
@@ -113,19 +115,24 @@ function mergeWithLocal(bm: BMProducto): Product {
   };
 }
 
-/** Catálogo unificado: BlueMarket si tiene productos, catálogo local si no. */
+/**
+ * Catálogo unificado: solo productos reales, disponibles, cargados en
+ * BlueMarket. Si la tienda no existe o no tiene nada disponible, el
+ * catálogo queda vacío — nunca se rellena con el catálogo de muestra,
+ * para no mostrarle a un visitante productos que en realidad no existen.
+ */
 export async function getCatalog(): Promise<Catalog> {
   const tiendas = await bmFetch<{ id: string }[]>(
     `pescaderias?slug=eq.${BM_SLUG}&activa=eq.true&select=id`
   );
   const tiendaId = tiendas?.[0]?.id;
-  if (!tiendaId) return { products: PRODUCTS, source: "local" };
+  if (!tiendaId) return { products: [], source: "empty" };
 
   const productos = await bmFetch<BMProducto[]>(
     `productos?pescaderia_id=eq.${tiendaId}&disponible=eq.true&select=id,nombre,descripcion,precio,unidad,categoria,foto_url,destacado&order=destacado.desc,nombre.asc`
   );
   if (!productos || productos.length === 0) {
-    return { products: PRODUCTS, source: "local" };
+    return { products: [], source: "empty" };
   }
 
   const seen = new Set<string>();

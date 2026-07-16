@@ -4,7 +4,9 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { ProductCard } from "@/components/product-card";
+import { WhatsAppIcon } from "@/components/icons";
 import { deriveCategories, slugifyCategory, type Product } from "@/lib/products";
+import { waLink } from "@/lib/site";
 
 type Filter = string;
 
@@ -29,6 +31,31 @@ export function Catalog({ products }: { products: Product[] }) {
       return matchesCategory && matchesQuery;
     });
   }, [products, filter, query]);
+
+  if (products.length === 0) {
+    return (
+      <section className="mx-auto max-w-7xl px-6 py-24 md:px-8 md:py-32">
+        <div className="mx-auto max-w-md text-center">
+          <p className="display text-2xl text-ink/70 md:text-3xl">
+            Estamos actualizando el stock.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-ink/50">
+            En este momento no tenemos productos cargados en el catálogo.
+            Escribinos por WhatsApp y te contamos qué llegó hoy del mercado.
+          </p>
+          <a
+            href={waLink("Hola Vitto Mare, quiero saber qué productos tienen disponibles hoy.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-petrol px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-ocean"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Consultar disponibilidad
+          </a>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="mx-auto max-w-7xl px-6 py-14 md:px-8 md:py-20">

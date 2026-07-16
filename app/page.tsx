@@ -40,34 +40,36 @@ export default async function Home() {
       </section>
 
       {/* Productos destacados */}
-      <section id="destacados" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-24 md:px-8 md:py-32">
-        <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="kicker text-ocean">La selección</p>
-              <h2 className="display mt-3 text-4xl md:text-6xl">
-                Lo mejor que entró
-                <br />
-                al mercado hoy.
-              </h2>
+      {featured.length > 0 && (
+        <section id="destacados" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-24 md:px-8 md:py-32">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="kicker text-ocean">La selección</p>
+                <h2 className="display mt-3 text-4xl md:text-6xl">
+                  Lo mejor que entró
+                  <br />
+                  al mercado hoy.
+                </h2>
+              </div>
+              <Link
+                href="/productos"
+                className="link-underline inline-flex items-center gap-2 pb-1 text-sm font-medium text-petrol"
+              >
+                Ver todo el catálogo <ArrowIcon />
+              </Link>
             </div>
-            <Link
-              href="/productos"
-              className="link-underline inline-flex items-center gap-2 pb-1 text-sm font-medium text-petrol"
-            >
-              Ver todo el catálogo <ArrowIcon />
-            </Link>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        <div className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((product, i) => (
-            <Reveal key={product.slug} delay={i * 0.08}>
-              <ProductCard product={product} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
+          <div className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+            {featured.map((product, i) => (
+              <Reveal key={product.slug} delay={i * 0.08}>
+                <ProductCard product={product} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Editorial: frescura */}
       <section className="bg-petrol-deep text-white">
