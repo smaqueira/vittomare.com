@@ -122,9 +122,11 @@ function mergeWithLocal(bm: BMProducto): Product {
  * para no mostrarle a un visitante productos que en realidad no existen.
  */
 export async function getCatalog(): Promise<Catalog> {
+  console.log("[BM-DEBUG] env presence:", { hasUrl: !!BM_URL, hasKey: !!BM_KEY, slug: BM_SLUG });
   const tiendas = await bmFetch<{ id: string }[]>(
     `pescaderias?slug=eq.${BM_SLUG}&activa=eq.true&select=id`
   );
+  console.log("[BM-DEBUG] tiendas result:", JSON.stringify(tiendas));
   const tiendaId = tiendas?.[0]?.id;
   if (!tiendaId) return { products: [], source: "empty" };
 
