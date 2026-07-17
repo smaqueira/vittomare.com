@@ -48,10 +48,10 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: [
       {
-        url: PHOTOS.seafoodIce,
-        width: 1600,
-        height: 1200,
-        alt: "Selección de pescados y mariscos frescos sobre hielo",
+        url: "https://vittomare.com/logo.png",
+        width: 1000,
+        height: 1000,
+        alt: "Vitto Mare — Pescados y Mariscos",
       },
     ],
   },
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE.name} — Del mar a tu mesa`,
     description: SITE.description,
-    images: [PHOTOS.seafoodIce],
+    images: ["https://vittomare.com/logo.png"],
   },
   robots: { index: true, follow: true },
 };
