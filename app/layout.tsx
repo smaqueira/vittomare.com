@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { ChatWidget } from "@/components/chat-widget";
 import { getCatalog } from "@/lib/bluemarket";
-import { PHOTOS, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const montserrat = Montserrat({
